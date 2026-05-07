@@ -12,6 +12,8 @@
 # Usage: chmod +x 05-create-key-vault.sh && ./05-create-key-vault.sh
 #
 
+set -euo pipefail
+
 echo ""
 echo "═══════════════════════════════════════════════════════════"
 echo "  CMMC L2 RSC-P Gen2 — Create Key Vault for Encryption"
@@ -41,6 +43,24 @@ read -p "  Enter Location [usgovvirginia]: " LOCATION
 LOCATION=${LOCATION:-usgovvirginia}
 read -p "  Enter Key Name [rscp-archival-encryption-key]: " KEY_NAME
 KEY_NAME=${KEY_NAME:-rscp-archival-encryption-key}
+
+# Validate inputs
+if [[ ! "$SUBSCRIPTION_ID" =~ ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$ ]]; then
+    echo "❌ Invalid Subscription ID format. Expected UUID."
+    exit 1
+fi
+if [[ ! "$RG_NAME" =~ ^[a-zA-Z0-9._-]{1,90}$ ]]; then
+    echo "❌ Invalid Resource Group name."
+    exit 1
+fi
+if [[ ! "$KV_NAME" =~ ^[a-zA-Z][a-zA-Z0-9-]{1,22}[a-zA-Z0-9]$ ]]; then
+    echo "❌ Invalid Key Vault name. Must be 3-24 chars, start with a letter, alphanumeric and hyphens only."
+    exit 1
+fi
+if [[ ! "$KEY_NAME" =~ ^[a-zA-Z][a-zA-Z0-9-]{0,126}$ ]]; then
+    echo "❌ Invalid Key name. Must start with a letter, alphanumeric and hyphens only (max 127 chars)."
+    exit 1
+fi
 
 echo ""
 
@@ -77,11 +97,11 @@ Write-Host 'Step 2: Creating RSA encryption key...' -ForegroundColor Yellow
     -Name '$KEY_NAME' \`
     -Destination 'HSM' \`
     -KeyType 'RSA' \`
-    -Size 2048
+    -Size 3072
 Write-Host '  ✅ RSA Key created: $KEY_NAME' -ForegroundColor Green
 Write-Host \"     Key ID: \$(\$key.Id)\"
 Write-Host '     Type: RSA-HSM'
-Write-Host '     Size: 2048'
+Write-Host '     Size: 3072 (NIST SP 800-131A Rev 2 recommended)'
 
 Write-Host ''
 Write-Host '═══════════════════════════════════════════════════════════' -ForegroundColor Cyan
@@ -109,7 +129,7 @@ Write-Host ''
     SoftDelete      = 'Enabled (90 days)'
     KeyName         = '$KEY_NAME'
     KeyType         = 'RSA-HSM'
-    KeySize         = '2048'
+    KeySize         = '3072'
     CreatedDate     = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss')
     Source          = 'RSC-P User Guide [3]'
     CMMCControls    = 'MP.L2-3.8.x, SC.L2-3.13.x'

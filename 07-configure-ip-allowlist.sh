@@ -1,4 +1,5 @@
 #!/bin/bash
+
 #
 # Script 07: Configure RSC-P IP Allowlist
 # CMMC L2 RSC-P Gen2 Deployment
@@ -77,7 +78,10 @@ echo "────────────────────────�
 echo ""
 
 # Export evidence
+
+set -euo pipefail
 mkdir -p ./evidence
+chmod 700 ./evidence
 OUTPUT="./evidence/ip-allowlist-plan-$(date '+%Y%m%d').csv"
 echo "IPRange,ConfiguredIn,Purpose,CMMCControl,DatePlanned" > "$OUTPUT"
 for ip in "${IP_RANGES[@]}"; do

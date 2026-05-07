@@ -1,4 +1,5 @@
 #!/bin/bash
+
 #
 # Script 11: Generate Configuration Validation Checklist
 # CMMC L2 RSC-P Gen2 Deployment
@@ -8,6 +9,8 @@
 #
 # Usage: chmod +x 11-generate-validation-checklist.sh && ./11-generate-validation-checklist.sh
 #
+
+set -euo pipefail
 
 OUTPUT_FILE="./CMMC-L2-Validation-Checklist-$(date '+%Y%m%d').csv"
 

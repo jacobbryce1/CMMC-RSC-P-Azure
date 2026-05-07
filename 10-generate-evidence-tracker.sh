@@ -1,4 +1,5 @@
 #!/bin/bash
+
 #
 # Script 10: Generate CMMC L2 Evidence Collection Tracker
 # CMMC L2 RSC-P Gen2 Deployment
@@ -8,6 +9,8 @@
 #
 # Usage: chmod +x 10-generate-evidence-tracker.sh && ./10-generate-evidence-tracker.sh
 #
+
+set -euo pipefail
 
 OUTPUT_FILE="./CMMC-L2-Evidence-Tracker-$(date '+%Y%m%d').csv"
 

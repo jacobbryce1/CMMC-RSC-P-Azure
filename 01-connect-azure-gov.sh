@@ -10,12 +10,20 @@
 # Usage: chmod +x 01-connect-azure-gov.sh && ./01-connect-azure-gov.sh
 #
 
-TENANT="yourtennant.onmicrosoft.us"
+set -euo pipefail
 
 echo ""
 echo "═══════════════════════════════════════════════════════════"
 echo "  CMMC L2 RSC-P Gen2 — Connect to Azure Government"
 echo "═══════════════════════════════════════════════════════════"
+echo ""
+
+read -p "  Enter Azure Government Tenant (e.g. yourtenant.onmicrosoft.us): " TENANT
+if [[ ! "$TENANT" =~ ^[a-zA-Z0-9.-]+\.onmicrosoft\.(us|com)$ ]]; then
+    echo "❌ Invalid tenant format. Expected: yourtenant.onmicrosoft.us"
+    exit 1
+fi
+
 echo ""
 echo "  Tenant: $TENANT"
 echo "  Environment: AzureUSGovernment"

@@ -1,4 +1,5 @@
 #!/bin/bash
+
 #
 # Script 09: Generate Deployment Task Tracker (CSV)
 # CMMC L2 RSC-P Gen2 Deployment
@@ -8,6 +9,8 @@
 #
 # Usage: chmod +x 09-generate-task-tracker.sh && ./09-generate-task-tracker.sh
 #
+
+set -euo pipefail
 
 OUTPUT_FILE="./CMMC-L2-TaskTracker-$(date '+%Y%m%d').csv"
 

@@ -11,6 +11,8 @@
 # Usage: chmod +x 04-create-storage-account.sh && ./04-create-storage-account.sh
 #
 
+set -euo pipefail
+
 echo ""
 echo "═══════════════════════════════════════════════════════════"
 echo "  CMMC L2 RSC-P Gen2 — Create Archival Storage Account"
@@ -37,6 +39,24 @@ read -p "  Enter Location [usgovvirginia]: " LOCATION
 LOCATION=${LOCATION:-usgovvirginia}
 read -p "  Enter Container Name [rubrik-archival]: " CONTAINER_NAME
 CONTAINER_NAME=${CONTAINER_NAME:-rubrik-archival}
+
+# Validate inputs
+if [[ ! "$SUBSCRIPTION_ID" =~ ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$ ]]; then
+    echo "❌ Invalid Subscription ID format. Expected UUID."
+    exit 1
+fi
+if [[ ! "$RG_NAME" =~ ^[a-zA-Z0-9._-]{1,90}$ ]]; then
+    echo "❌ Invalid Resource Group name. Use alphanumeric, periods, underscores, or hyphens (max 90 chars)."
+    exit 1
+fi
+if [[ ! "$STORAGE_NAME" =~ ^[a-z0-9]{3,24}$ ]]; then
+    echo "❌ Invalid Storage Account name. Must be 3-24 lowercase alphanumeric characters only."
+    exit 1
+fi
+if [[ ! "$CONTAINER_NAME" =~ ^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$ ]]; then
+    echo "❌ Invalid Container name. Must be 3-63 lowercase alphanumeric or hyphens, start/end with alphanumeric."
+    exit 1
+fi
 
 echo ""
 

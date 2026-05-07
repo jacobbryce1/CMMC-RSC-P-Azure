@@ -1,4 +1,5 @@
 #!/bin/bash
+
 #
 # Script 08: RSC-P Permission Validation Guide
 # CMMC L2 RSC-P Gen2 Deployment
@@ -73,7 +74,10 @@ echo "────────────────────────�
 echo ""
 
 # Create tracking sheet
+
+set -euo pipefail
 mkdir -p ./evidence
+chmod 700 ./evidence
 OUTPUT="./evidence/permission-validation-tracker-$(date '+%Y%m%d').csv"
 
 cat > "$OUTPUT" << 'EOF'

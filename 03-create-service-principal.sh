@@ -11,6 +11,8 @@
 # Usage: chmod +x 03-create-service-principal.sh && ./03-create-service-principal.sh
 #
 
+set -euo pipefail
+
 echo ""
 echo "═══════════════════════════════════════════════════════════"
 echo "  CMMC L2 RSC-P Gen2 — Create Service Principal"
@@ -30,6 +32,16 @@ echo ""
 read -p "  Enter Subscription ID: " SUBSCRIPTION_ID
 read -p "  Enter SP Display Name [sp-rubrik-rscp-gen2]: " SP_NAME
 SP_NAME=${SP_NAME:-sp-rubrik-rscp-gen2}
+
+# Validate inputs
+if [[ ! "$SUBSCRIPTION_ID" =~ ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$ ]]; then
+    echo "❌ Invalid Subscription ID format. Expected UUID (xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx)."
+    exit 1
+fi
+if [[ ! "$SP_NAME" =~ ^[a-zA-Z0-9[:space:]_-]{1,120}$ ]]; then
+    echo "❌ Invalid SP name. Use only alphanumeric characters, spaces, hyphens, or underscores (max 120 chars)."
+    exit 1
+fi
 
 echo ""
 

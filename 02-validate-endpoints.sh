@@ -10,6 +10,8 @@
 # Usage: chmod +x 02-validate-endpoints.sh && ./02-validate-endpoints.sh
 #
 
+set -euo pipefail
+
 echo ""
 echo "═══════════════════════════════════════════════════════════"
 echo "  CMMC L2 RSC-P Gen2 — Endpoint Connectivity Validation"
@@ -30,6 +32,7 @@ ENDPOINTS=(
     "mcr.microsoft.com"
     "packages.microsoft.com"
     "acs-mirror.azureedge.net"
+    "data.mcr.microsoft.com"
 )
 
 PASS_COUNT=0
@@ -37,8 +40,9 @@ FAIL_COUNT=0
 TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
 RESULTS_FILE="./evidence/endpoint-validation-$(date '+%Y%m%d').csv"
 
-# Create evidence directory
+# Create evidence directory with restricted permissions
 mkdir -p ./evidence
+chmod 700 ./evidence
 
 # CSV header
 echo "Endpoint,Port,Reachable,Status,TestDate" > "$RESULTS_FILE"
@@ -83,5 +87,6 @@ echo "  Evidence exported: $RESULTS_FILE"
 echo ""
 echo "  NOTE: *.cx.aks.containerservice.azure.us requires wildcard"
 echo "  testing against your specific AKS cluster endpoint once"
-echo "  Exocompute is deployed."
+echo "  Exocompute is deployed. Add a manual validation row to"
+echo "  the evidence CSV after Exocompute is configured."
 echo ""

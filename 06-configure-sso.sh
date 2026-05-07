@@ -1,4 +1,5 @@
 #!/bin/bash
+
 #
 # Script 06: SSO Configuration Guide for RSC-P
 # CMMC L2 RSC-P Gen2 Deployment
@@ -141,7 +142,10 @@ echo "  □ Non-assigned users are blocked"
 echo ""
 
 # Create evidence checklist
+
+set -euo pipefail
 mkdir -p ./evidence
+chmod 700 ./evidence
 cat > "./evidence/sso-config-checklist-$(date '+%Y%m%d').csv" << 'EOF'
 Step,Description,SourceRef,Status,CompletedDate,CompletedBy,Notes
 1,Retrieved SAML info from RSC-P,"[3]",,,, 
