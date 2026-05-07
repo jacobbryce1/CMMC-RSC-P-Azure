@@ -10,7 +10,7 @@
 # Usage: chmod +x 01-connect-azure-gov.sh && ./01-connect-azure-gov.sh
 #
 
-TENANT="rubrikgovlab.onmicrosoft.us"
+TENANT="yourtennant.onmicrosoft.us"
 
 echo ""
 echo "═══════════════════════════════════════════════════════════"
